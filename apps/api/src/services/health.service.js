@@ -1,12 +1,12 @@
 import mongoose from 'mongoose'
 
 export function getHealthStatus() {
-  const connection = mongoose.connection.readyState
+  const isConnected = mongoose.connection.readyState === 1
 
   return {
-    status: connection ? 'ok' : 'degraded',
+    status: isConnected ? 'ok' : 'degraded',
     message: 'API is running',
     timestamp: new Date().toISOString(),
-    database: connection ? 'connected' : 'disconnected'
+    database: isConnected ? 'connected' : 'disconnected'
   }
 }
