@@ -7,6 +7,6 @@ export function getHealthStatus() {
     status: isConnected ? 'ok' : 'degraded',
     message: 'API is running',
     timestamp: new Date().toISOString(),
-    database: isConnected ? 'connected' : 'disconnected'
+    database: isConnected ? 'connected' : 'disconnected',
   }
 }

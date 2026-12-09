@@ -5,9 +5,9 @@ import { logger } from './logger.js'
 export const connectDB = async () => {
   try {
     await mongoose.connect(mongodbUri.uri)
-    logger.info('MongoDB connected:', mongoose.connection.name)
+    logger.info({ db: mongoose.connection.name }, 'MongoDB connected')
   } catch (error) {
-    logger.error('Error connecting to MongoDB:', error)
+    logger.error({ err: error }, 'Error connecting to MongoDB')
     process.exit(1)
   }
 }

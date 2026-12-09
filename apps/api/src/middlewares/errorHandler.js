@@ -5,6 +5,7 @@ import { env } from '../config/env.js'
 export function errorHandler(err, req, res, next) {
   logger.error(err)
   const status = err.status || 500
-  const message = env.nodeEnv === 'production' ? 'Internal Server Error' : err.message
+  const message =
+    env.nodeEnv === 'production' ? 'Internal Server Error' : err.message
   res.status(status).json({ error: message })
 }
