@@ -11,6 +11,7 @@ export default async function HomePage() {
       <p>{health.status}</p>
       <p>{health.message}</p>
       <p>{health.timestamp}</p>
+      <p>Database: {health.database}</p>
     </main>
   )
 }
