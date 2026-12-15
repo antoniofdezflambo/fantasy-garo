@@ -6,7 +6,11 @@
   "scripts": {
     "dev": "node --watch --env-file=.env src/server.js",
     "start": "node src/server.js",
-    "lint": "eslint"
+    "lint": "eslint",
+    "migrate:create": "migrate-mongo create",
+    "migrate:up": "migrate-mongo up",
+    "migrate:down": "migrate-mongo down",
+    "migrate:status": "migrate-mongo status"
   },
   "keywords": [],
   "author": "",
@@ -27,6 +31,7 @@
     "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.9",
     "globals": "^17.14.0",
+    "migrate-mongo": "^14.0.7",
     "pino-pretty": "^13.2.0"
   }
 }
